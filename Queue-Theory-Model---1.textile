@@ -24,10 +24,10 @@ The following are the parameters used -
 * position - The position of the patient for whom the wait time has to be computed
 * current_time - The time at which the model was evoked
 * avg_service_time - The average service time of all the patients. Default value assumed if no patient has been served
-* avg_service_delay The delay suffered by a patient after the previous person in the queue has completed his/her service
-* rem_service Remaining service time for the patient who is being served. Initialized to 0 if the server is empty
-* rem_delay Remaining delay time for the 1st person in the queue. Initialized to avg_service_delay if the server is being utilized
-* q_wait_time Computes the wait time for the patient at position ‘position’ from current_time
+* avg_service_delay - The delay suffered by a patient after the previous person in the queue has completed his/her service
+* rem_service - Remaining service time for the patient who is being served. Initialized to 0 if the server is empty
+* rem_delay - Remaining delay time for the 1st person in the queue. Initialized to avg_service_delay if the server is being utilized
+* q_wait_time - Computes the wait time for the patient at position ‘position’ from current_time
 
 # First, the person being serviced has to complete his service
 q_wait_time = rem_service
@@ -40,8 +40,9 @@ q_wait_time += (position - 2) * (avg_service_delay + avg_service_time)
 # The required patient has to wait for his delay time
 q_wait_time += avg_service_delay
 
+
 q_wait_time = rem_service + rem_delay + avg_service_time + avg_service_delay + (position - 2) * (avg_service_time + avg_service_delay)
 
-Which is equal to 
 
+Which is equal to 
 q_wait_time = rem_service + rem_delay + (position - 1) * (avg_service_time + avg_service_delay)
