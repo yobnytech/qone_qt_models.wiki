@@ -13,14 +13,14 @@ To calculate the wait time for a particular position, we assume that the person 
 # sdi - Service delay of the ith server
 # p - position
 
-The position is computed by the round-robin method. The next free server is given to the 1st position and so on. 
+The position is computed by the round-robin method. The next free server is given to the each position and so on. 
 
 The following are the parameters used for each server -
 
 * no_of_departures - Total number of people who have departed from that particular server
-* total_service_time - Sum of all the service time
-* avg_service_time - The average service time of all the patients (total_service_time/no_of_departures). Default value assumed if no patient has been served
-* total_service_delay - Sum of all the service delay
+* total_service_time - Sum of all the service time of that server
+* avg_service_time - The average service time of all the patients served by that server (total_service_time/no_of_departures). Default value assumed if no patient has been served
+* total_service_delay - Sum of all the service delay 
 * avg_service_delay - The delay suffered by a patient after the previous person in the queue has completed his/her service (total_service_delay/no_of_departures)
 * prev_service_completion_time - Previous service completion time
 * next_free_time - Next expected server free time
