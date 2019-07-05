@@ -1,0 +1,33 @@
+Kendall Notation - M/D/n/C/FCFS
+
+# M - Markovian Arrival Rate - Exponential based on Poisson distribution
+# D - Deterministic Service Rate - The rate of service is averaged after every service completion
+# n - Number of Servers
+# C - Capacity of the buffer.
+# FCFS - First come first served - People who arrive first are served first
+
+Since the model updates in real time, the model calculates the wait time for the required position after recalculating the parameters. This hence updates by calculating mean after every event.
+To calculate the wait time for a particular position, we assume that the person is already in the queue or will join at the time of enquiry. Hence the model doesn’t take the arrival rate into consideration
+
+# μi - Service rate of the ith server
+# sdi - Service delay of the ith server
+# p - position
+
+The position is computed by the round-robin method. The next free server is given to the 1st position and so on. 
+
+The following are the parameters used for each server -
+
+* no_of_departures - Total number of people who have departed from that particular server
+* total_service_time - Sum of all the service time
+* avg_service_time - The average service time of all the patients (total_service_time/no_of_departures). Default value assumed if no patient has been served
+* total_service_delay - Sum of all the service delay
+* avg_service_delay - The delay suffered by a patient after the previous person in the queue has completed his/her service (total_service_delay/no_of_departures)
+* prev_service_completion _time - Previous service completion time
+next_free_time - Next expected server free time
+
+A temporary variable copies these data. It iterates from 1 to the required position and allocates the server which is free next to the current iteration. It then increases its next_free_time by its average service rate.
+
+This way the most optimal server is given to the required position.
+
+After each queue departure, the server delay for the server the person was departed is recomputed and after every service complete, the average service time for that server is recomputed. Both these events will recompute the wait time for each position.
+
