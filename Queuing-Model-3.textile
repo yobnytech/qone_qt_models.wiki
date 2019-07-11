@@ -31,8 +31,8 @@ This way the most optimal server is given to the required position.
 
 After each queue departure, the server delay for the server the person was departed is recomputed and after every service complete, the average service time for that server is recomputed. Both these events will recompute the wait time for each position.
 
-for i in range(position):
-	if xth server is free next:
-		ith person will be served by xth server
-		update next free time of xth server
+1. for i in range(position):
+2. ___if 'x'th server is free next:
+3. ______'i'th person will be served by 'x'th server:
+4. _________update next free time of 'x'th server
 
